@@ -100,9 +100,6 @@ def _solve(rows, R, C):
         AVA ^= nA
         FA = nA
         da += 1
-        if da + db == 128 and N > 3000:
-            if (O ^ AVA).bit_count() + (O ^ AVB).bit_count() < 300:
-                return _solve_deque(rows, R, C)
         nB = ((FB >> 1) | (FB << 1) | (FB >> S1) | (FB << S1)) & AVB
         if nB & FA:
             return da + db + 1
@@ -111,7 +108,8 @@ def _solve(rows, R, C):
         AVB ^= nB
         FB = nB
         db += 1
-        if da + db == 128 and N > 3000:
+        # da + db == 128 happens exactly here (db == 64, da == 64).
+        if db == 64 and N > 3000:
             if (O ^ AVA).bit_count() + (O ^ AVB).bit_count() < 300:
                 return _solve_deque(rows, R, C)
 
